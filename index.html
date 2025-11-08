@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPCS Donor Badges | Support Cultural Heritage</title>
+    
+    <!-- Ethers.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8941F;
+            --forest-green: #1B5E20;
+            --dark-green: #0D3A14;
+            --vibrant-orange: #FF6B35;
+            --bright-teal: #00BCD4;
+            --dark-teal: #00838F;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--forest-green) 50%, var(--dark-teal) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .logo {
+            width: 150px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 30px rgba(212, 175, 55, 0.4));
+        }
+
+        .header h1 {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--vibrant-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .wallet-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            text-align: center;
+            border: 3px solid var(--gold);
+        }
+
+        .connect-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--vibrant-orange) 100%);
+            color: var(--white);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            text-transform: uppercase;
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.6);
+        }
+
+        .wallet-info {
+            margin-top: 20px;
+            color: var(--forest-green);
+            font-weight: 600;
+        }
+
+        .wallet-address {
+            background: var(--gold);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+
+        .status-message {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            display: none;
+            font-weight: 600;
+        }
+
+        .status-message.show { display: block; }
+        .status-message.success { background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%); color: white; }
+        .status-message.error { background: linear-gradient(135deg, #f44336 0%, #E91E63 100%); color: white; }
+        .status-message.info { background: linear-gradient(135deg, var(--bright-teal) 0%, #0288D1 100%); color: white; }
+
+        .stats-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 25px;
+            margin-bottom: 50px;
+            border: 3px solid var(--bright-teal);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid var(--gold);
+        }
+
+        .stat-value {
+            font-size: 3em;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+
+        .badge-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            border: 4px solid;
+        }
+
+        .badge-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .badge-card.community { border-color: var(--bright-teal); }
+        .badge-card.bronze { border-color: var(--vibrant-orange); }
+        .badge-card.silver { border-color: #C0C0C0; }
+        .badge-card.gold { border-color: var(--gold); }
+
+        .badge-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .badge-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--forest-green);
+            text-align: center;
+        }
+
+        .badge-description {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .badge-price {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin: 20px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--bright-teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge-usd {
+            font-size: 1.1em;
+            color: #777;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .mint-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--bright-teal) 100%);
+            color: var(--white);
+            border: none;
+            padding: 18px;
+            font-size: 1.15em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .mint-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .mint-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .badges-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="jpcs_logo_transparent.png" alt="JPCS Logo" class="logo" id="logoImg">
+            <h1>🎖️ JPCS Donor Badges</h1>
+            <p class="subtitle" style="font-size:1.3em; color: var(--bright-teal);">Support Jones Pen Cultural Society</p>
+            <p style="margin-top:10px;">Minting = Donating to Cultural Heritage</p>
+        </div>
+
+        <div class="wallet-section">
+            <button id="connectBtn" class="connect-btn" onclick="connectWallet()">Connect MetaMask</button>
+            <div id="walletInfo" class="wallet-info" style="display:none;">
+                <p>✅ Connected</p>
+                <div class="wallet-address" id="walletAddress"></div>
+            </div>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+
+        <div class="stats-section">
+            <h2 style="text-align:center; color: var(--forest-green); margin-bottom:30px;">📊 Collection Stats</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalMinted">0</div>
+                    <div class="stat-label">Total Minted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="contractBalance">0</div>
+                    <div class="stat-label">Contract Balance</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="userBadges">0</div>
+                    <div class="stat-label">Your Badges</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="badges-grid">
+            <div class="badge-card community">
+                <div class="badge-icon">🌱</div>
+                <h3 class="badge-title">Community Hero</h3>
+                <p class="badge-description">Entry-level community support for JPCS cultural programs.</p>
+                <div class="badge-price" id="priceCommunity">0.000029 VETA</div>
+                <div class="badge-usd">≈ $0.1 USD</div>
+                <button class="mint-btn" onclick="mintBadge(0, 'Community')" id="mintBtn0">Mint Community Badge</button>
+            </div>
+
+            <div class="badge-card bronze">
+                <div class="badge-icon">💪</div>
+                <h3 class="badge-title">Backbone Sponsor</h3>
+                <p class="badge-description">Essential support as the backbone of our cultural mission.</p>
+                <div class="badge-price" id="priceBronze">0.000029 VETA</div>
+                <div class="badge-usd">≈ $0.1 USD</div>
+                <button class="mint-btn" onclick="mintBadge(1, 'Bronze')" id="mintBtn1" style="background: linear-gradient(135deg, var(--vibrant-orange) 0%, #FF8C61 100%);">Mint Bronze Badge</button>
+            </div>
+
+            <div class="badge-card silver">
+                <div class="badge-icon">🤝</div>
+                <h3 class="badge-title">Yard Supporter</h3>
+                <p class="badge-description">United hands supporting JPCS heritage preservation.</p>
+                <div class="badge-price" id="priceSilver">0.000029 VETA</div>
+                <div class="badge-usd">≈ $0.1 USD</div>
+                <button class="mint-btn" onclick="mintBadge(2, 'Silver')" id="mintBtn2" style="background: linear-gradient(135deg, #B8B8B8 0%, #E8E8E8 100%); color: var(--forest-green);">Mint Silver Badge</button>
+            </div>
+
+            <div class="badge-card gold">
+                <div class="badge-icon">🏆</div>
+                <h3 class="badge-title">Gold Donor</h3>
+                <p class="badge-description">Top-tier cultural sponsorship for heritage preservation.</p>
+                <div class="badge-price" id="priceGold">0.000029 VETA</div>
+                <div class="badge-usd">≈ $0.1 USD</div>
+                <button class="mint-btn" onclick="mintBadge(3, 'Gold')" id="mintBtn3" style="background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);">Mint Gold Badge</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p style="font-size:1.2em; font-weight:700; margin-bottom:15px;">Jones Pen Cultural Society</p>
+            <p>Treasury: <code style="background:rgba(212,175,55,0.2); padding:5px 10px; border-radius:5px;">0x9B404E80387933578851D70cf448CA1CdF004bb0</code></p>
+            <p style="margin-top:15px; font-size:0.9em;">All donations support JPCS cultural programs</p>
+        </div>
+    </div>
+
+    <script>
+        const CONTRACT_ADDRESS = "0xe5c23385Fa9C78E41c6d785F471490e2E8DFB807";
+        
+        const CONTRACT_ABI = [{"inputs":[{"internalType":"address","name":"_treasuryWallet","type":"address"},{"internalType":"address","name":"initialOwner","type":"address"}],"stateMutability":"nonpayable","type":"constructor"},{"inputs":[{"internalType":"address","name":"sender","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"},{"internalType":"address","name":"owner","type":"address"}],"name":"ERC721IncorrectOwner","type":"error"},{"inputs":[{"internalType":"address","name":"operator","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"ERC721InsufficientApproval","type":"error"},{"inputs":[{"internalType":"address","name":"approver","type":"address"}],"name":"ERC721InvalidApprover","type":"error"},{"inputs":[{"internalType":"address","name":"operator","type":"address"}],"name":"ERC721InvalidOperator","type":"error"},{"inputs":[{"internalType":"address","name":"owner","type":"address"}],"name":"ERC721InvalidOwner","type":"error"},{"inputs":[{"internalType":"address","name":"receiver","type":"address"}],"name":"ERC721InvalidReceiver","type":"error"},{"inputs":[{"internalType":"address","name":"sender","type":"address"}],"name":"ERC721InvalidSender","type":"error"},{"inputs":[{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"ERC721NonexistentToken","type":"error"},{"inputs":[{"internalType":"address","name":"owner","type":"address"}],"name":"OwnableInvalidOwner","type":"error"},{"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"OwnableUnauthorizedAccount","type":"error"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"approved","type":"address"},{"indexed":true,"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"Approval","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"operator","type":"address"},{"indexed":false,"internalType":"bool","name":"approved","type":"bool"}],"name":"ApprovalForAll","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"minter","type":"address"},{"indexed":true,"internalType":"uint256","name":"tokenId","type":"uint256"},{"indexed":false,"internalType":"enum JPCSDonorBadges.BadgeType","name":"badgeType","type":"uint8"},{"indexed":false,"internalType":"uint256","name":"donationAmount","type":"uint256"}],"name":"BadgeMinted","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"treasury","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"FundsWithdrawn","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"previousOwner","type":"address"},{"indexed":true,"internalType":"address","name":"newOwner","type":"address"}],"name":"OwnershipTransferred","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"community","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"bronze","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"silver","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"gold","type":"uint256"}],"name":"PricesUpdated","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":true,"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"Transfer","type":"event"},{"inputs":[{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"approve","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"enum JPCSDonorBadges.BadgeType","name":"","type":"uint8"}],"name":"badgeTypeURIs","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"owner","type":"address"}],"name":"balanceOf","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"getAllPrices","outputs":[{"internalType":"uint256[4]","name":"","type":"uint256[4]"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"getApproved","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"enum JPCSDonorBadges.BadgeType","name":"badgeType","type":"uint8"}],"name":"getBadgeTypeName","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"pure","type":"function"},{"inputs":[],"name":"getContractBalance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"enum JPCSDonorBadges.BadgeType","name":"badgeType","type":"uint8"}],"name":"getPriceForBadgeType","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"owner","type":"address"},{"internalType":"address","name":"operator","type":"address"}],"name":"isApprovedForAll","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"enum JPCSDonorBadges.BadgeType","name":"badgeType","type":"uint8"}],"name":"mint","outputs":[],"stateMutability":"payable","type":"function"},{"inputs":[],"name":"name","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"ownerOf","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"priceBronze","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"priceCommunity","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"priceGold","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"priceSilver","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"renounceOwnership","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"from","type":"address"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"safeTransferFrom","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"from","type":"address"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"},{"internalType":"bytes","name":"data","type":"bytes"}],"name":"safeTransferFrom","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"string","name":"_community","type":"string"},{"internalType":"string","name":"_bronze","type":"string"},{"internalType":"string","name":"_silver","type":"string"},{"internalType":"string","name":"_gold","type":"string"}],"name":"setAllBadgeTypeURIs","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"operator","type":"address"},{"internalType":"bool","name":"approved","type":"bool"}],"name":"setApprovalForAll","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"enum JPCSDonorBadges.BadgeType","name":"badgeType","type":"uint8"},{"internalType":"string","name":"uri","type":"string"}],"name":"setBadgeTypeURI","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"_newTreasury","type":"address"}],"name":"setTreasuryWallet","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"bytes4","name":"interfaceId","type":"bytes4"}],"name":"supportsInterface","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"symbol","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"tokenBadgeType","outputs":[{"internalType":"enum JPCSDonorBadges.BadgeType","name":"","type":"uint8"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"tokenURI","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"totalSupply","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"from","type":"address"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint256","name":"tokenId","type":"uint256"}],"name":"transferFrom","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"newOwner","type":"address"}],"name":"transferOwnership","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"treasuryWallet","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"_community","type":"uint256"},{"internalType":"uint256","name":"_bronze","type":"uint256"},{"internalType":"uint256","name":"_silver","type":"uint256"},{"internalType":"uint256","name":"_gold","type":"uint256"}],"name":"updatePrices","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function"}];
+
+        const VETA_CHAIN_ID = "0x127A8";
+        const VETA_NETWORK = {
+            chainId: VETA_CHAIN_ID,
+            chainName: "Veta Testnet",
+            nativeCurrency: { name: "VETA", symbol: "VETA", decimals: 18 },
+            rpcUrls: ["https://test.vetachain.com"],
+            blockExplorerUrls: ["https://testnet.vetachain.com/explorer"]
+        };
+
+        let provider, signer, contract, userAddress;
+
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = `status-message show ${type}`;
+            if (type !== 'error') setTimeout(() => statusDiv.className = 'status-message', 5000);
+        }
+
+        function formatEther(wei) {
+            return parseFloat(ethers.utils.formatEther(wei)).toFixed(4);
+        }
+
+        async function connectWallet() {
+            try {
+                if (typeof window.ethereum === 'undefined') {
+                    showStatus('❌ MetaMask not installed', 'error');
+                    return;
+                }
+
+                await window.ethereum.request({ method: 'eth_requestAccounts' });
+                provider = new ethers.providers.Web3Provider(window.ethereum);
+                signer = provider.getSigner();
+                userAddress = await signer.getAddress();
+
+                const network = await provider.getNetwork();
+                if (network.chainId !== 75608) {
+                    await switchToVetaNetwork();
+                    return;
+                }
+
+                contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+
+                document.getElementById('connectBtn').textContent = 'Connected ✓';
+                document.getElementById('connectBtn').disabled = true;
+                document.getElementById('walletInfo').style.display = 'block';
+                document.getElementById('walletAddress').textContent = 
+                    userAddress.substring(0, 6) + '...' + userAddress.substring(38);
+
+                showStatus('✅ Wallet connected!', 'success');
+                await loadContractData();
+            } catch (error) {
+                console.error(error);
+                showStatus('❌ Connection failed: ' + error.message, 'error');
+            }
+        }
+
+        async function switchToVetaNetwork() {
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: VETA_CHAIN_ID }],
+                });
+                await connectWallet();
+            } catch (switchError) {
+                if (switchError.code === 4902) {
+                    try {
+                        await window.ethereum.request({
+                            method: 'wallet_addEthereumChain',
+                            params: [VETA_NETWORK],
+                        });
+                        await connectWallet();
+                    } catch (addError) {
+                        showStatus('❌ Failed to add network', 'error');
+                    }
+                } else {
+                    showStatus('❌ Failed to switch network', 'error');
+                }
+            }
+        }
+
+        async function loadContractData() {
+            try {
+                const prices = await contract.getAllPrices();
+                document.getElementById('priceCommunity').textContent = formatEther(prices[0]) + ' VETA';
+                document.getElementById('priceBronze').textContent = formatEther(prices[1]) + ' VETA';
+                document.getElementById('priceSilver').textContent = formatEther(prices[2]) + ' VETA';
+                document.getElementById('priceGold').textContent = formatEther(prices[3]) + ' VETA';
+
+                const totalSupply = await contract.totalSupply();
+                document.getElementById('totalMinted').textContent = totalSupply.toString();
+
+                const balance = await contract.getContractBalance();
+                document.getElementById('contractBalance').textContent = formatEther(balance);
+
+                const userBalance = await contract.balanceOf(userAddress);
+                document.getElementById('userBadges').textContent = userBalance.toString();
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        async function mintBadge(badgeType, badgeName) {
+            if (!contract) {
+                showStatus('❌ Connect wallet first', 'error');
+                return;
+            }
+
+            const mintBtn = document.getElementById(`mintBtn${badgeType}`);
+            const originalText = mintBtn.textContent;
+
+            try {
+                mintBtn.textContent = 'Minting...';
+                mintBtn.disabled = true;
+
+                const prices = await contract.getAllPrices();
+                const price = prices[badgeType];
+
+                showStatus(`🔄 Minting ${badgeName} badge...`, 'info');
+
+                const tx = await contract.mint(badgeType, { value: price });
+                showStatus(`⏳ Waiting for confirmation...`, 'info');
+
+                await tx.wait();
+                showStatus(`🎉 ${badgeName} badge minted!`, 'success');
+
+                await loadContractData();
+            } catch (error) {
+                console.error(error);
+                if (error.message.includes('user rejected')) {
+                    showStatus('❌ Transaction cancelled', 'error');
+                } else {
+                    showStatus('❌ Minting failed', 'error');
+                }
+            } finally {
+                mintBtn.textContent = originalText;
+                mintBtn.disabled = false;
+            }
+        }
+
+        window.addEventListener('load', () => {
+            if (window.ethereum && window.ethereum.selectedAddress) {
+                connectWallet();
+            }
+        });
+    </script>
+</body>
+</html>
