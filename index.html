@@ -42,6 +42,59 @@
             margin: 0 auto;
         }
 
+        /* Mobile Warning Banner */
+        .mobile-warning {
+            background: linear-gradient(135deg, var(--vibrant-orange) 0%, #FF8C61 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            border: 3px solid var(--gold);
+            animation: pulse 2s infinite;
+        }
+
+        .mobile-warning.show {
+            display: block;
+        }
+
+        .mobile-warning h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .mobile-warning p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .mobile-warning ol {
+            text-align: left;
+            margin: 15px auto;
+            max-width: 400px;
+            line-height: 1.8;
+        }
+
+        .open-metamask-btn {
+            background: var(--white);
+            color: var(--vibrant-orange);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 50px;
+            margin-top: 15px;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
         .header {
             text-align: center;
             margin-bottom: 50px;
@@ -101,11 +154,15 @@
         .wallet-address {
             background: var(--gold);
             color: var(--white);
-            padding: 12px 25px;
+            padding: 12px 20px;
             border-radius: 50px;
             display: inline-block;
             margin-top: 10px;
             font-family: monospace;
+            font-size: 0.95em;
+            word-break: break-all;
+            max-width: 100%;
+            overflow-wrap: break-word;
         }
 
         .status-message {
@@ -133,7 +190,7 @@
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 25px;
         }
 
@@ -160,7 +217,7 @@
 
         .badges-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 35px;
             margin-bottom: 50px;
         }
@@ -246,6 +303,19 @@
             cursor: not-allowed;
         }
 
+        .badge-card.bronze .mint-btn {
+            background: linear-gradient(135deg, var(--vibrant-orange) 0%, #FF8C61 100%);
+        }
+
+        .badge-card.silver .mint-btn {
+            background: linear-gradient(135deg, #B8B8B8 0%, #E8E8E8 100%);
+            color: var(--forest-green);
+        }
+
+        .badge-card.gold .mint-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+        }
+
         .footer {
             text-align: center;
             margin-top: 60px;
@@ -254,26 +324,96 @@
             border-radius: 20px;
         }
 
+        .footer code {
+            background: rgba(212, 175, 55, 0.2);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            color: var(--gold);
+            font-weight: 600;
+            word-break: break-all;
+            display: inline-block;
+            max-width: 100%;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Mobile Responsive */
         @media (max-width: 768px) {
-            .header h1 { font-size: 2em; }
-            .badges-grid { grid-template-columns: 1fr; }
+            body {
+                padding: 10px;
+            }
+
+            .header h1 { 
+                font-size: 2em; 
+            }
+
+            .logo {
+                width: 100px;
+            }
+
+            .badges-grid { 
+                grid-template-columns: 1fr; 
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wallet-address {
+                font-size: 0.75em;
+                padding: 10px 15px;
+            }
+
+            .footer code {
+                font-size: 0.7em;
+                padding: 3px 8px;
+            }
+
+            .connect-btn {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+
+            .mobile-warning h3 {
+                font-size: 1.1em;
+            }
+
+            .mobile-warning p {
+                font-size: 0.9em;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- MOBILE WARNING -->
+        <div id="mobileWarning" class="mobile-warning">
+            <h3>📱 Mobile Users: Open in MetaMask Browser</h3>
+            <p>To connect your wallet on mobile, please follow these steps:</p>
+            <ol>
+                <li>Open your <strong>MetaMask app</strong></li>
+                <li>Tap the <strong>Browser</strong> icon (bottom menu)</li>
+                <li>Enter this page's URL</li>
+                <li>Connect your wallet!</li>
+            </ol>
+            <a href="https://metamask.app.link/dapp/YOUR_SITE_URL" class="open-metamask-btn" id="openMetaMaskBtn">
+                🦊 Open in MetaMask
+            </a>
+        </div>
+
+        <!-- HEADER -->
         <div class="header">
-            <img src="jpcs_logo_transparent.png" alt="JPCS Logo" class="logo" id="logoImg">
+            <img src="jpcs_logo_transparent.png" alt="JPCS Logo" class="logo">
             <h1>🎖️ JPCS Donor Badges</h1>
             <p class="subtitle" style="font-size:1.3em; color: var(--bright-teal);">Support Jones Pen Cultural Society</p>
             <p style="margin-top:10px;">Minting = Donating to Cultural Heritage</p>
         </div>
 
+        <!-- WALLET CONNECTION -->
         <div class="wallet-section">
             <button id="connectBtn" class="connect-btn" onclick="connectWallet()">Connect MetaMask</button>
             <div id="walletInfo" class="wallet-info" style="display:none;">
@@ -282,8 +422,10 @@
             </div>
         </div>
 
+        <!-- STATUS MESSAGE -->
         <div id="statusMessage" class="status-message"></div>
 
+        <!-- STATS SECTION -->
         <div class="stats-section">
             <h2 style="text-align:center; color: var(--forest-green); margin-bottom:30px;">📊 Collection Stats</h2>
             <div class="stats-grid">
@@ -302,13 +444,14 @@
             </div>
         </div>
 
+        <!-- BADGES -->
         <div class="badges-grid">
             <div class="badge-card community">
                 <div class="badge-icon">🌱</div>
                 <h3 class="badge-title">Community Hero</h3>
                 <p class="badge-description">Entry-level community support for JPCS cultural programs.</p>
                 <div class="badge-price" id="priceCommunity">0.000029 VETA</div>
-                <div class="badge-usd">≈ $0.1 USD</div>
+                <div class="badge-usd">≈ $0.10 USD</div>
                 <button class="mint-btn" onclick="mintBadge(0, 'Community')" id="mintBtn0">Mint Community Badge</button>
             </div>
 
@@ -317,32 +460,33 @@
                 <h3 class="badge-title">Backbone Sponsor</h3>
                 <p class="badge-description">Essential support as the backbone of our cultural mission.</p>
                 <div class="badge-price" id="priceBronze">0.000029 VETA</div>
-                <div class="badge-usd">≈ $0.1 USD</div>
-                <button class="mint-btn" onclick="mintBadge(1, 'Bronze')" id="mintBtn1" style="background: linear-gradient(135deg, var(--vibrant-orange) 0%, #FF8C61 100%);">Mint Bronze Badge</button>
+                <div class="badge-usd">≈ $0.10 USD</div>
+                <button class="mint-btn" onclick="mintBadge(1, 'Bronze')" id="mintBtn1">Mint Bronze Badge</button>
             </div>
 
             <div class="badge-card silver">
                 <div class="badge-icon">🤝</div>
                 <h3 class="badge-title">Yard Supporter</h3>
                 <p class="badge-description">United hands supporting JPCS heritage preservation.</p>
-                <div class="badge-price" id="priceSilver">0.000029 VETA</div>
-                <div class="badge-usd">≈ $0.1 USD</div>
-                <button class="mint-btn" onclick="mintBadge(2, 'Silver')" id="mintBtn2" style="background: linear-gradient(135deg, #B8B8B8 0%, #E8E8E8 100%); color: var(--forest-green);">Mint Silver Badge</button>
+                <div class="badge-price" id="priceSilver">0.000029VETA</div>
+                <div class="badge-usd">≈ $0.10 USD</div>
+                <button class="mint-btn" onclick="mintBadge(2, 'Silver')" id="mintBtn2">Mint Silver Badge</button>
             </div>
 
             <div class="badge-card gold">
                 <div class="badge-icon">🏆</div>
                 <h3 class="badge-title">Gold Donor</h3>
                 <p class="badge-description">Top-tier cultural sponsorship for heritage preservation.</p>
-                <div class="badge-price" id="priceGold">0.000029 VETA</div>
-                <div class="badge-usd">≈ $0.1 USD</div>
-                <button class="mint-btn" onclick="mintBadge(3, 'Gold')" id="mintBtn3" style="background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);">Mint Gold Badge</button>
+                <div class="badge-price" id="priceGold">0.0000291 VETA</div>
+                <div class="badge-usd">≈ $0.10 USD</div>
+                <button class="mint-btn" onclick="mintBadge(3, 'Gold')" id="mintBtn3">Mint Gold Badge</button>
             </div>
         </div>
 
+        <!-- FOOTER -->
         <div class="footer">
             <p style="font-size:1.2em; font-weight:700; margin-bottom:15px;">Jones Pen Cultural Society</p>
-            <p>Treasury: <code style="background:rgba(212,175,55,0.2); padding:5px 10px; border-radius:5px;">0x9B404E80387933578851D70cf448CA1CdF004bb0</code></p>
+            <p>Treasury: <code>0x9B404E80387933578851D70cf448CA1CdF004bb0</code></p>
             <p style="margin-top:15px; font-size:0.9em;">All donations support JPCS cultural programs</p>
         </div>
     </div>
@@ -363,6 +507,26 @@
 
         let provider, signer, contract, userAddress;
 
+        // Detect mobile and show warning
+        window.addEventListener('load', () => {
+            checkMobileMetaMask();
+            if (window.ethereum && window.ethereum.selectedAddress) {
+                connectWallet();
+            }
+        });
+
+        function checkMobileMetaMask() {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const hasMetaMask = typeof window.ethereum !== 'undefined';
+            
+            if (isMobile && !hasMetaMask) {
+                document.getElementById('mobileWarning').classList.add('show');
+                // Update the deep link with actual URL
+                const currentUrl = window.location.href;
+                document.getElementById('openMetaMaskBtn').href = `https://metamask.app.link/dapp/${currentUrl.replace(/^https?:\/\//, '')}`;
+            }
+        }
+
         function showStatus(message, type = 'info') {
             const statusDiv = document.getElementById('statusMessage');
             statusDiv.textContent = message;
@@ -377,9 +541,12 @@
         async function connectWallet() {
             try {
                 if (typeof window.ethereum === 'undefined') {
-                    showStatus('❌ MetaMask not installed', 'error');
+                    showStatus('❌ MetaMask not detected. Please install MetaMask or open in MetaMask browser on mobile.', 'error');
                     return;
                 }
+
+                // Hide mobile warning if MetaMask is detected
+                document.getElementById('mobileWarning').classList.remove('show');
 
                 await window.ethereum.request({ method: 'eth_requestAccounts' });
                 provider = new ethers.providers.Web3Provider(window.ethereum);
@@ -490,12 +657,6 @@
                 mintBtn.disabled = false;
             }
         }
-
-        window.addEventListener('load', () => {
-            if (window.ethereum && window.ethereum.selectedAddress) {
-                connectWallet();
-            }
-        });
     </script>
 </body>
 </html>
